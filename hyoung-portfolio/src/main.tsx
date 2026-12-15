@@ -218,7 +218,11 @@ function App() {
       document.documentElement.scrollHeight - window.innerHeight,
     ))
     const distance = destination - start
-    const duration = hash === '#about' ? 1650 : Math.min(1200, Math.max(550, Math.abs(distance) * .32))
+    const duration = hash === '#about'
+      ? 1050
+      : hash === '#top'
+        ? Math.min(1600, Math.max(1200, Math.abs(distance) * .32))
+        : Math.min(1200, Math.max(550, Math.abs(distance) * .32))
     let started: number | undefined
     const animateScroll = (time: number) => {
       started ??= time
