@@ -1,0 +1,126 @@
+export type Discipline = 'planning' | 'design' | 'development' | 'marketing'
+
+export type Project = {
+  name: string
+  discipline: Discipline
+  cover: string
+  coverPosition?: string
+  shortName?: string
+  summary: string
+  year: string
+  roles: string[]
+  url: string
+  award?: string
+}
+
+export const projects: Project[] = [
+  {
+    name: "Pozit",
+    cover: "notion/pozit.webp",
+    coverPosition: "50% 87.51%",
+    discipline: "planning",
+    summary: "여행 계획부터 위치 기반 방문 인증, 사진 기록까지 연결하는 여행 앱",
+    year: "2026",
+    roles: ["PM","기획","디자인","프론트엔드"],
+    url: "https://app.notion.com/p/d67c9588d4bb8270ae4901e56b71935f",
+  },
+  {
+    name: "오작교",
+    cover: "notion/ojakgyo.webp",
+    discipline: "design",
+    summary: "65세 이상 시니어 데이팅 모바일 웹",
+    year: "2026",
+    roles: ["기획","디자인","프론트엔드"],
+    url: "https://app.notion.com/p/434c9588d4bb80c1929dc8bd34f98db9",
+    award: "대상",
+  },
+  {
+    name: "Bitok",
+    cover: "notion/bitok.webp",
+    coverPosition: "50% 0%",
+    discipline: "development",
+    summary: "외국인 방문자가 한국 식당 메뉴의 알레르기·식단 관련 재료를 확인하도록 돕는 앱",
+    year: "2026",
+    roles: ["PM","기획","디자인","백엔드"],
+    url: "https://app.notion.com/p/3b1c9588d4bb8091b655f4762d339b92",
+  },
+  {
+    name: "NOL 통합 여가 플랫폼 이용 활성화 전략",
+    cover: "notion/nol.webp",
+    discipline: "marketing",
+    shortName: "NOL 활성화 전략",
+    summary: "NOL 서비스 개선 기획 및 UI/UX 디자인",
+    year: "2026",
+    roles: ["디자인","기획","데이터 분석"],
+    url: "https://app.notion.com/p/434c9588d4bb801cb939e6b2e7da35ca",
+  },  {
+    name: "견수성찬 검색광고 운영",
+    cover: "notion/gyeonsu.webp",
+    discipline: "marketing",
+    shortName: "견수성찬",
+    summary: "검색광고를 운영하고 구매 데이터를 토대로 무료배송 기준을 10만 원에서 5만 원으로 낮추는 방안을 제안해 반영했습니다.",
+    year: "2026",
+    roles: ["마케팅","기획","디자인","데이터 분석"],
+    url: "https://app.notion.com/p/434c9588d4bb808197bdd02180133c99",
+  },
+  {
+    name: "Pauze",
+    cover: "notion/pauze.webp",
+    coverPosition: "50% 0%",
+    discipline: "development",
+    summary: "HSP를 위한 감각 안정 서비스",
+    year: "2026",
+    roles: ["백엔드"],
+    url: "https://app.notion.com/p/417c9588d4bb83248dad01f41502123e",
+  },
+  {
+    name: "온도",
+    cover: "notion/ondo.webp",
+    coverPosition: "50% 0%",
+    discipline: "development",
+    summary: "주변 사람에게 도움을 요청하고 위치 기반으로 연결하는 서비스",
+    year: "2026",
+    roles: ["기획","프론트엔드"],
+    url: "https://app.notion.com/p/832c9588d4bb82ae885781ae02855b88",
+  },
+  {
+    name: "정관장 광고 캠페인 기획",
+    cover: "notion/jungkwanjang.webp",
+    discipline: "marketing",
+    shortName: "정관장 IMC",
+    summary: "Z세대의 성장통을 ‘청춘통’으로 재해석한 정관장 IMC 캠페인",
+    year: "2026",
+    roles: ["기획","디자인"],
+    url: "https://app.notion.com/p/059c9588d4bb83fe9a748186d81384b1",
+  },
+  {
+    name: "Cusfit",
+    cover: "notion/cusfit.webp",
+    coverPosition: "50% 61.31%",
+    discipline: "planning",
+    summary: "사진으로 커스텀 음료 레시피를 기록하고 공유하는 서비스. 기획·UX 설계 완료, UI 디자인 진행 중.",
+    year: "2026",
+    roles: ["PM","기획"],
+    url: "https://app.notion.com/p/4cac9588d4bb82fb9dca814a97898d94",
+  },
+  {
+    name: "쏠베이",
+    cover: "notion/ssolbay.webp",
+    discipline: "planning",
+    summary: "설문조사하고 SolSol(쏠쏠)하게 용돈 버는 서비스",
+    year: "2025",
+    roles: ["기획"],
+    url: "https://app.notion.com/p/ed8c9588d4bb830ca07181a6b99fae95",
+    award: "대상",
+  },
+  {
+    name: "혼유!",
+    cover: "notion/honyu.webp",
+    discipline: "design",
+    summary: "혼자 노는 당신을 위한, 데이터 기반 혼놀 코스 추천 플랫폼",
+    year: "2025",
+    roles: ["PM","기획","디자인","데이터 분석"],
+    url: "https://app.notion.com/p/fb2c9588d4bb83fb8ca801eeae517609",
+    award: "우수상",
+  },
+]
