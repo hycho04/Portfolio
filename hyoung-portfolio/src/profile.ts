@@ -82,9 +82,8 @@ export const experience = [
 ]
 
 export const skills = [
-  { label: "Frontend", items: ["React", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS"] },
+  { label: "Frontend", items: ["React", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS", "Flutter", "Dart", "Dio"] },
   { label: "Backend", items: ["Node.js", "Express", "FastAPI", "MySQL", "PostgreSQL"] },
-  { label: "Mobile", items: ["Flutter", "Dart", "Dio"] },
   { label: "Data", items: ["Python", "Google Colab"] },
   { label: "Design", items: ["Figma", "Adobe Photoshop", "Adobe Illustrator"] },
   { label: "Marketing", items: ["네이버 검색광고"] },
