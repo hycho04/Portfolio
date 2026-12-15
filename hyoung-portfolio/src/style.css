@@ -716,19 +716,11 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   animation: hero-light-pass 1.6s ease-in-out both;
 }
 .hero-overlay-content { position: relative; z-index: 1; }
-.hero-introduction { overflow: clip; padding-block: 3px; }
-.hero-introduction .hero-lead {
-  animation: hero-line-rise .8s cubic-bezier(.22, 1, .36, 1) .15s both;
-}
 .hero-overlay .hero-actions a {
   animation: hero-link-enter .65s cubic-bezier(.22, 1, .36, 1) both;
 }
 .hero-overlay .hero-actions a:first-child { animation-delay: .42s; }
 .hero-overlay .hero-actions a:nth-child(2) { animation-delay: .54s; }
-@keyframes hero-line-rise {
-  from { translate: 0 105%; opacity: .4; }
-  to { translate: 0 0; opacity: 1; }
-}
 @keyframes hero-link-enter {
   from { translate: -12px 0; opacity: 0; }
   to { translate: 0 0; opacity: 1; }
