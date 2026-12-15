@@ -483,6 +483,7 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 }
 .footer a:focus-visible { outline-color: var(--accent); }
 .footer a:hover { color: var(--accent); text-decoration: underline; }
+.footer a.footer-top:hover { text-decoration: none; }
 
 
 @media (max-width: 800px) {
