@@ -719,15 +719,6 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 }
 .header nav a:hover { text-decoration: none; }
 .header nav a:hover::after, .header nav a:focus-visible::after { transform: scaleX(1); }
-.hero-introduction, .hero-overlay .hero-actions {
-  animation: intro-enter 1s cubic-bezier(.22, .61, .36, 1) both;
-}
-.hero-introduction { animation-delay: .58s; }
-.hero-overlay .hero-actions { animation-delay: .82s; }
-@keyframes intro-enter {
-  from { opacity: 0; filter: blur(3px); }
-  to { opacity: 1; filter: blur(0); }
-}
 [data-reveal] {
   transition: opacity .7s var(--ease-out);
 }
