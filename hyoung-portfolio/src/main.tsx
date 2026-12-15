@@ -135,6 +135,7 @@ function App() {
   const [filter, setFilter] = React.useState<Filter>('all')
   const [mapActive, setMapActive] = React.useState(false)
   const heroRef = React.useRef<HTMLElement>(null)
+  const scrollFrameRef = React.useRef(0)
   const filtered = projects.filter(project => matchesFilter(project, filter))
 
   React.useEffect(() => {
@@ -175,6 +176,19 @@ function App() {
     }
   }
 
+  React.useEffect(() => {
+    const cancelScroll = () => {
+      window.cancelAnimationFrame(scrollFrameRef.current)
+      scrollFrameRef.current = 0
+    }
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+    events.forEach(event => window.addEventListener(event, cancelScroll, { passive: true }))
+    return () => {
+      cancelScroll()
+      events.forEach(event => window.removeEventListener(event, cancelScroll))
+    }
+  }, [])
+
   const navigateWithoutHash = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
@@ -189,7 +203,31 @@ function App() {
       target.focus({ preventScroll: true })
       target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
     }
-    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    window.cancelAnimationFrame(scrollFrameRef.current)
+    scrollFrameRef.current = 0
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const isNavigation = !!link?.closest('nav') || !!link?.matches('.brand, .footer-top')
+    if (reducedMotion || !isNavigation) {
+      target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
+      return
+    }
+    const start = window.scrollY
+    const margin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0
+    const destination = Math.max(0, Math.min(
+      start + target.getBoundingClientRect().top - margin,
+      document.documentElement.scrollHeight - window.innerHeight,
+    ))
+    const distance = destination - start
+    const duration = hash === '#about' ? 1650 : Math.min(1200, Math.max(550, Math.abs(distance) * .32))
+    let started: number | undefined
+    const animateScroll = (time: number) => {
+      started ??= time
+      const progress = Math.min(1, (time - started) / duration)
+      const eased = progress * progress * (3 - 2 * progress)
+      window.scrollTo({ top: start + distance * eased, behavior: 'instant' })
+      scrollFrameRef.current = progress < 1 ? window.requestAnimationFrame(animateScroll) : 0
+    }
+    scrollFrameRef.current = window.requestAnimationFrame(animateScroll)
   }
 
   React.useEffect(() => {
