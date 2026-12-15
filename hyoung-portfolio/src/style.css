@@ -719,11 +719,9 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 }
 .header nav a:hover { text-decoration: none; }
 .header nav a:hover::after, .header nav a:focus-visible::after { transform: scaleX(1); }
-.hero-title-block .hero-name, .hero-title-block h1, .hero-introduction, .hero-overlay .hero-actions {
+.hero-introduction, .hero-overlay .hero-actions {
   animation: intro-enter 1s cubic-bezier(.22, .61, .36, 1) both;
 }
-.hero-title-block .hero-name { animation-delay: .12s; }
-.hero-title-block h1 { animation-delay: .34s; }
 .hero-introduction { animation-delay: .58s; }
 .hero-overlay .hero-actions { animation-delay: .82s; }
 @keyframes intro-enter {
