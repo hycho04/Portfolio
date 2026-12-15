@@ -942,7 +942,6 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   letter-spacing: -.065em;
   transition: color .25s ease;
 }
-.header .brand:hover { text-decoration: none; color: var(--accent); }
 .header #main-navigation {
   position: relative;
   display: flex;

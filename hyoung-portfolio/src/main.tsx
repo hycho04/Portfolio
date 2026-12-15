@@ -296,7 +296,7 @@ function App() {
     <div id="top" onClick={navigateWithoutHash}>
       <header className="header" ref={headerRef}>
         <div className="shell header-inner">
-          <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>조현영</a>
+          <span className="brand">조현영</span>
           <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
             <svg className="menu-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none">
               <path className="menu-symbol-open" d="M12 5.5h8M8 12h8M4 18.5h8" />
