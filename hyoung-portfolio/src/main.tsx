@@ -55,7 +55,6 @@ const projectSummaries: Record<string, string> = {
   Pauze: 'HSP를 위한 감각 안정 서비스',
   '온도': '도움이 필요한 순간, 온도를 나누다',
   '견수성찬 검색광고 운영': '실제 사업체를 대상으로 검색광고를 운영하고 데이터로 구매 전환을 개선한 프로젝트',
-  Cusfit: '내 취향에 딱 맞는 주문, Cusfit',
   '쏠베이': '설문조사하고 SolSol(쏠쏠)하게 용돈 버는 서비스',
   '혼유!': '혼자 노는 당신을 위한, 데이터 기반 혼놀 코스 추천 플랫폼',
   'SOAR WebApp UI 개선': '스탠퍼드 대학교 SurgAI Forge AI-enhanced surgical education',

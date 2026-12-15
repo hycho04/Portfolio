@@ -105,16 +105,6 @@ export const projects: Project[] = [
     url: "https://app.notion.com/p/059c9588d4bb83fe9a748186d81384b1",
   },
   {
-    name: "Cusfit",
-    cover: "notion/cusfit.webp",
-    coverPosition: "50% 61.31%",
-    discipline: "planning",
-    summary: "사진으로 커스텀 음료 레시피를 기록하고 공유하는 서비스. 기획·UX 설계 완료, UI 디자인 진행 중.",
-    year: "2026",
-    roles: ["PM","기획"],
-    url: "https://app.notion.com/p/4cac9588d4bb82fb9dca814a97898d94",
-  },
-  {
     name: "혼유!",
     cover: "notion/honyu.webp",
     discipline: "design",

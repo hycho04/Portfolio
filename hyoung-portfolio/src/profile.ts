@@ -84,8 +84,11 @@ export const experience = [
 export const skills = [
   { label: "Frontend", items: ["React", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS"] },
   { label: "Backend", items: ["Node.js", "Express", "FastAPI", "MySQL", "PostgreSQL"] },
-  { label: "Design", items: ["Figma"] },
-  { label: "Tools", items: ["Git/GitHub", "Vite", "Vercel"] },
+  { label: "Mobile", items: ["Flutter", "Dart", "Dio"] },
+  { label: "Data", items: ["Python", "Google Colab"] },
+  { label: "Design", items: ["Figma", "Adobe Photoshop", "Adobe Illustrator"] },
+  { label: "Marketing", items: ["네이버 검색광고"] },
+  { label: "Tools", items: ["Git · GitHub", "Vite", "Vercel", "Notion", "Slack"] },
 ]
 
 export const projectDetails: Record<string, { period: string; stack: string[]; github?: string; live?: string }> = {
@@ -106,7 +109,6 @@ export const projectDetails: Record<string, { period: string; stack: string[]; g
     github: "https://github.com/SOPT-all/39-SOPKATHON-WEB-WEB2",
     live: "https://39-sopkathon-web-web2.vercel.app/",
   },
-  "Cusfit": { period: "2026.07", stack: ["Figma"] },
   "온도": { period: "2026.03", stack: ["Figma", "React.js", "TypeScript", "Zustand", "STOMP", "Framer Motion"], github: "https://github.com/ITs-TIME-ONDO/ONDO-FE", live: "https://ondo-fe.vercel.app/#/" },
   "SOAR WebApp UI 개선": { period: "2026.06", stack: [] },
   "Clong": { period: "2025.03 – 2025.08", stack: ["Figma", "React.js", "React Router", "Axios"], github: "https://github.com/Co-sol/30th_1_cosol_clong_front.git" },
