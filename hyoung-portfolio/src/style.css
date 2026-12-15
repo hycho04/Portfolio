@@ -40,7 +40,8 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 .header nav { display: flex; gap: clamp(13px, 3vw, 38px); font-size: 14px; font-weight: 600; }
 .menu-toggle { display: none; }
 .header nav a, .footer a, .text-link { display: inline-flex; align-items: center; gap: 6px; }
-.header a:hover, .footer a:hover, .text-link:hover { color: var(--accent); text-decoration: underline; }
+.header a:hover { color: var(--accent); text-decoration: none; }
+.footer a:hover, .text-link:hover { color: var(--accent); text-decoration: underline; }
 
 .hero {
   --header-height: 67px;
@@ -703,22 +704,7 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 }
 .mobile-navigation { display: none; }
 .header nav a, .footer a, .text-link { transition: color .2s ease; }
-.header nav a { position: relative; }
-.header nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -5px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .3s var(--ease-out);
-}
 .header nav a:hover { text-decoration: none; }
-.header nav a:hover::after, .header nav a:focus-visible::after { transform: scaleX(1); }
 [data-reveal] {
   transition: opacity .7s var(--ease-out);
 }
