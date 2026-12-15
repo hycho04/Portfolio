@@ -50,7 +50,7 @@ export function SkillIcon({ name }: { name: string }) {
     <path d="M8 16h4v3.5A3.5 3.5 0 1 1 8 16" fill="#0acf83" />
   </svg></span>
   if (name === 'Git · GitHub') return <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#242424"><path d={siGithub.path} /></svg></span>
-  const libraryIcons = { WebSocket: Cable, 'Kakao Maps SDK': MapPin, 'Gemini API': Sparkles, Riverpod: Code2, Dio: Cable }
+  const libraryIcons = { WebSocket: Cable, 'Kakao Maps SDK': MapPin, 'Gemini API': Sparkles, Riverpod: Code2, Dio: Cable, Zustand: Code2, 'Framer Motion': Sparkles, STOMP: Cable, SQLAlchemy: Code2 }
   const LibraryIcon = libraryIcons[name as keyof typeof libraryIcons]
   if (LibraryIcon) return <span className="skill-icon" aria-hidden="true"><LibraryIcon size={18} color="#625e68" /></span>
   if (name === 'Slack') return <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
