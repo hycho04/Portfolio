@@ -160,6 +160,9 @@ function App() {
 
   const findAnchorTarget = (hash: string) => {
     try {
+      if (hash === '#about' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return document.getElementById('about-content')
+      }
       return document.getElementById(decodeURIComponent(hash.slice(1)))
     } catch {
       return null
@@ -316,7 +319,7 @@ function App() {
       </nav>
 
       <main>
-        <section id="about" ref={heroRef} className="hero" aria-labelledby="hero-title">
+        <section ref={heroRef} className="hero" aria-labelledby="hero-title">
           <div className="hero-stage">
             <div className="hero-orbs capability-map" inert={!mapActive} aria-hidden={!mapActive}>
               {disciplines.map(({ id, label }) => (
@@ -326,7 +329,7 @@ function App() {
                 </a>
               ))}
             </div>
-            <div className="hero-about" inert={!mapActive} aria-hidden={!mapActive}>
+            <div id="about-content" className="hero-about" inert={!mapActive} aria-hidden={!mapActive}>
               <h2>About Me</h2>
               <p>안녕하세요. 서비스 전반을 이해하는 개발자 조현영입니다.</p>
               <p>기획과 UI/UX 디자인을 바탕으로 프론트엔드와 백엔드를 구현합니다. 광고 데이터를 분석하며 서비스 운영 개선에도 참여합니다.</p>
@@ -359,6 +362,7 @@ function App() {
             </div>
             <div className="hero-scroll" aria-hidden="true"><span /> Scroll</div>
           </div>
+          <div id="about" className="hero-about-anchor" aria-label="About" />
         </section>
 
         <div className="shell page-content">
