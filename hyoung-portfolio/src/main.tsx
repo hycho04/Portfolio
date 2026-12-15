@@ -73,7 +73,12 @@ function ProjectCard({ project }: { project: Project }) {
   const story = projectStories[project.name]
   return (
     <article className={`project-card project-card--${project.discipline}`}>
-      <div className="project-art">
+      <div className="project-art" onPointerMove={event => {
+        if (event.pointerType !== 'mouse') return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--pointer-x', `${(event.clientX - bounds.left) / bounds.width * 100}%`)
+        event.currentTarget.style.setProperty('--pointer-y', `${(event.clientY - bounds.top) / bounds.height * 100}%`)
+      }}>
         <img src={`/work/${project.cover}`} alt="" loading="lazy" decoding="async" style={{ objectPosition: project.coverPosition }} />
         <div className="art-actions">
           <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} 상세 보기`} title="상세 보기"><Eye size={19} /><span>상세 보기</span></a>
@@ -227,10 +232,9 @@ function App() {
         <div className="shell header-inner">
           <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>조현영</a>
           <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
-            <svg className="menu-symbol" viewBox="0 0 24 24" aria-hidden="true">
-              {menuOpen
-                ? <path d="m6 6 12 12M18 6 6 18" fill="none" />
-                : <path d="M3.5 8c5.5-2 11.5-2 17 0M7.5 16c4.3-1.5 8.7-1.5 13 0" fill="none" />}
+            <svg className="menu-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <path className="menu-symbol-open" d="M3.5 8c5.5-2 11.5-2 17 0M7.5 16c4.3-1.5 8.7-1.5 13 0" />
+              <path className="menu-symbol-close" d="m6 6 12 12M18 6 6 18" />
             </svg>
           </button>
           <nav id="main-navigation" aria-label="페이지 바로가기">

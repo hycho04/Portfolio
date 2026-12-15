@@ -879,3 +879,59 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   }
   .project-card .project-art .art-actions a { box-shadow: 0 2px 10px #21182b25; }
 }
+
+/* Fine motion details */
+.menu-symbol path {
+  transform-origin: 12px 12px;
+  transition: opacity .24s ease, transform .42s var(--ease-out);
+}
+.menu-symbol-close { opacity: 0; transform: rotate(-45deg) scale(.7); }
+.menu-toggle[aria-expanded='true'] .menu-symbol-open { opacity: 0; transform: rotate(35deg) scale(.7); }
+.menu-toggle[aria-expanded='true'] .menu-symbol-close { opacity: 1; transform: rotate(0) scale(1); }
+
+.hero-orbs .capability-node--planning { --duration: 9s; }
+.hero-orbs .capability-node--design { --duration: 11s; }
+.hero-orbs .capability-node--development { --duration: 10s; }
+.hero-orbs .capability-node--marketing { --duration: 12s; }
+.hero-orbs::before { animation-duration: 18s; }
+.hero-overlay .hero-actions a {
+  transition: color .25s ease, background-color .3s ease, transform .4s var(--ease-out);
+}
+.hero-actions a svg:last-child, .text-link svg, .footer-top svg {
+  transition: transform .35s var(--ease-out);
+}
+.hero-actions a:hover svg:last-child, .text-link:hover svg { transform: translate(2px, -2px); }
+.footer-top:hover svg { transform: translateY(-4px); }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card .project-art .art-actions {
+    background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #4e3a6260, #21182b80);
+    transition: opacity .36s var(--ease-out);
+  }
+  .project-card .project-art .art-actions a {
+    opacity: 0;
+    translate: 0 9px;
+    transition: opacity .3s ease, translate .4s var(--ease-out), background-color .2s ease;
+  }
+  .project-card .project-art:hover .art-actions a,
+  .project-card .project-art:focus-within .art-actions a {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .project-card .project-art:hover .art-actions a:nth-child(2) { transition-delay: .045s; }
+  .project-card .project-art:hover .art-actions a:nth-child(3) { transition-delay: .09s; }
+  .project-card .project-art .art-actions a:hover { background: #eee2f7; }
+}
+@media (max-width: 760px) {
+  .mobile-navigation-inner { position: relative; isolation: isolate; }
+  .mobile-navigation.is-open a { transition-delay: calc(110ms + var(--item-index) * 55ms); }
+  .mobile-navigation a svg { transition: transform .35s var(--ease-out), opacity .3s ease; opacity: .65; }
+  .mobile-navigation a:hover svg, .mobile-navigation a:focus-visible svg {
+    transform: translate(3px, -3px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-symbol path, .project-card .project-art .art-actions a { transition: none !important; }
+  .project-card .project-art .art-actions a { opacity: 1; translate: none; }
+}
