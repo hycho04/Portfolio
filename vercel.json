@@ -1,6 +1,0 @@
-{
-  "framework": null,
-  "installCommand": "npm ci --prefix hyoung-portfolio",
-  "buildCommand": "npm --prefix hyoung-portfolio run build",
-  "outputDirectory": "hyoung-portfolio/dist"
-}
