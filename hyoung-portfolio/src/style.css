@@ -705,6 +705,24 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 .mobile-navigation { display: none; }
 .header nav a, .footer a, .text-link { transition: color .2s ease; }
 .header nav a:hover { text-decoration: none; }
+.hero-title-block .hero-name,
+.hero-title-block h1,
+.hero-introduction,
+.hero-overlay .hero-actions {
+  animation: hero-line-enter .75s cubic-bezier(.22, .61, .36, 1) both;
+}
+.hero-title-block .hero-name { animation-delay: 0s; }
+.hero-title-block h1 { animation-delay: .12s; }
+.hero-introduction { animation-delay: .24s; }
+.hero-overlay .hero-actions { animation-delay: .36s; }
+@keyframes hero-line-enter {
+  from { opacity: .6; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-block .hero-name, .hero-title-block h1,
+  .hero-introduction, .hero-overlay .hero-actions { animation: none !important; }
+}
 [data-reveal] {
   transition: opacity .7s var(--ease-out);
 }
