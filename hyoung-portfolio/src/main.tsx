@@ -30,11 +30,11 @@ const disciplines: { id: Discipline; label: string }[] = [
 ]
 
 const roleFilters = [
-  { id: 'planning', label: '기획', roles: ['기획', 'PM'] },
-  { id: 'design', label: '디자인', roles: ['디자인', 'UI/UX 디자인'] },
   { id: 'development', label: '개발', roles: ['프론트엔드', '백엔드'] },
   { id: 'frontend', label: '프론트엔드', roles: ['프론트엔드'] },
   { id: 'backend', label: '백엔드', roles: ['백엔드'] },
+  { id: 'planning', label: '기획', roles: ['기획', 'PM'] },
+  { id: 'design', label: '디자인', roles: ['디자인', 'UI/UX 디자인'] },
   { id: 'marketing', label: '마케팅', roles: ['마케팅'] },
   { id: 'pm', label: 'PM', roles: ['PM'] },
   { id: 'data', label: '데이터 분석', roles: ['데이터 분석'] },
@@ -129,6 +129,7 @@ function RecordList() {
 
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const [activeNav, setActiveNav] = React.useState('#about')
   const headerRef = React.useRef<HTMLElement>(null)
   const menuButtonRef = React.useRef<HTMLButtonElement>(null)
   const mobileNavRef = React.useRef<HTMLElement>(null)
@@ -136,6 +137,69 @@ function App() {
   const [mapActive, setMapActive] = React.useState(false)
   const heroRef = React.useRef<HTMLElement>(null)
   const filtered = projects.filter(project => matchesFilter(project, filter))
+
+  React.useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const threshold = (headerRef.current?.offsetHeight ?? 66) + 32
+      let current = navigation[0][0]
+      for (const [href] of navigation) {
+        const section = document.getElementById(href.slice(1))
+        if (section && section.getBoundingClientRect().top <= threshold) current = href
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = '#contact'
+      setActiveNav(current)
+    }
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => { window.cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule) }
+  }, [])
+
+
+  const findAnchorTarget = (hash: string) => {
+    try {
+      return document.getElementById(decodeURIComponent(hash.slice(1)))
+    } catch {
+      return null
+    }
+  }
+
+  const clearAnchorHash = () => {
+    if (window.location.hash) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+    }
+  }
+
+  const navigateWithoutHash = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+    const hash = link?.getAttribute('href')
+    if (!hash || hash === '#' || link?.target) return
+    const target = findAnchorTarget(hash)
+    if (!target) return
+    event.preventDefault()
+    clearAnchorHash()
+    if (event.detail === 0) {
+      target.setAttribute('tabindex', '-1')
+      target.focus({ preventScroll: true })
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
+    }
+    target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+
+  React.useEffect(() => {
+    const hash = window.location.hash
+    const target = hash && findAnchorTarget(hash)
+    if (!target) return
+    const frame = window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'instant' })
+      clearAnchorHash()
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   React.useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -227,18 +291,18 @@ function App() {
   }, [])
 
   return (
-    <div id="top">
+    <div id="top" onClick={navigateWithoutHash}>
       <header className="header" ref={headerRef}>
         <div className="shell header-inner">
           <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>조현영</a>
           <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
             <svg className="menu-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none">
-              <path className="menu-symbol-open" d="M3.5 8c5.5-2 11.5-2 17 0M7.5 16c4.3-1.5 8.7-1.5 13 0" />
+              <path className="menu-symbol-open" d="M12 5.5h8M8 12h8M4 18.5h8" />
               <path className="menu-symbol-close" d="m6 6 12 12M18 6 6 18" />
             </svg>
           </button>
           <nav id="main-navigation" aria-label="페이지 바로가기">
-            {navigation.map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+            {navigation.map(([href, label]) => <a key={href} href={href} aria-current={activeNav === href ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </nav>
         </div>
       </header>
@@ -355,7 +419,6 @@ function App() {
         <div className="shell contact-main">
           <div>
             <h2 id="contact-title">Contact</h2>
-            <p>프로젝트 협업이나 채용 관련 문의는 이메일로 연락해 주세요.</p>
           </div>
           <div className="contact-actions">
             <a className="contact-email" href={`mailto:${email}`}><Mail size={19} /> {email}</a>
@@ -367,7 +430,6 @@ function App() {
           </div>
         </div>
         <div className="shell footer-bottom">
-          <small>© 2026 조현영</small>
           <nav aria-label="하단 바로가기">
             {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>

@@ -935,3 +935,80 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   .menu-symbol path, .project-card .project-art .art-actions a { transition: none !important; }
   .project-card .project-art .art-actions a { opacity: 1; translate: none; }
 }
+
+/* Navigation */
+.header {
+  background: #fffefaad;
+  border-bottom: 0;
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+.brand {
+  color: inherit;
+  font-size: 21px;
+  letter-spacing: -.065em;
+  transition: color .25s ease;
+}
+.header .brand:hover { text-decoration: none; color: var(--accent); }
+.header #main-navigation {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 3vw, 38px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.header #main-navigation a {
+  padding: 0;
+  color: #514957;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+.header #main-navigation a:hover { color: var(--accent); }
+.header #main-navigation a:focus-visible { outline-offset: 0; }
+
+@media (max-width: 760px) {
+  .header #main-navigation { display: none; }
+  .header .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #493657;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .25s ease, color .25s ease;
+  }
+  .header .menu-toggle[aria-expanded='true'] { background: transparent; color: #382747; }
+  .menu-toggle .menu-symbol { width: 22px; height: 22px; stroke-width: 1.8; }
+  .mobile-navigation { background: radial-gradient(ellipse at 90% 8%, #eee4f5, transparent 52%), radial-gradient(ellipse at 0% 95%, #e5eff0, transparent 50%), #fffefa; }
+  .mobile-navigation a { color: #35283e; font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .menu-toggle { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .skill-groups { gap: 0; }
+  .skill-groups > div {
+    padding: 20px 0 22px;
+    border-top: 1px solid #e4dce9;
+  }
+  .skill-groups h3 {
+    margin-bottom: 13px;
+    color: #654b78;
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .skill-tags { gap: 11px 16px; }
+  .skill-tags li { white-space: nowrap; font-size: 13px; }
+}

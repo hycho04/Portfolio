@@ -101,7 +101,7 @@ export const projects: Project[] = [
     shortName: "정관장 IMC",
     summary: "Z세대의 성장통을 ‘청춘통’으로 재해석한 정관장 IMC 캠페인",
     year: "2026",
-    roles: ["기획","디자인"],
+    roles: ["기획","디자인","프론트엔드"],
     url: "https://app.notion.com/p/059c9588d4bb83fe9a748186d81384b1",
   },
   {
