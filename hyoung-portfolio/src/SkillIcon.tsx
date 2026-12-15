@@ -13,6 +13,8 @@ const icons = {
   Flutter: [siFlutter, '#168bc1'],
   FastAPI: [siFastapi, '#009688'],
   'React.js': [siReact, '#1686a0'],
+  React: [siReact, '#1686a0'],
+  'HTML/CSS': [siHtml5, '#e34f26'],
   'Node.js': [siNodedotjs, '#43853d'],
   Notion: [siNotion, '#242424'],
   Vercel: [siVercel, '#242424'],
@@ -49,7 +51,7 @@ export function SkillIcon({ name }: { name: string }) {
     <circle cx="15.5" cy="12.5" r="3.5" fill="#1abcfe" />
     <path d="M8 16h4v3.5A3.5 3.5 0 1 1 8 16" fill="#0acf83" />
   </svg></span>
-  if (name === 'Git · GitHub') return <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#242424"><path d={siGithub.path} /></svg></span>
+  if (name === 'Git · GitHub' || name === 'Git/GitHub') return <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#242424"><path d={siGithub.path} /></svg></span>
   const libraryIcons = { WebSocket: Cable, 'Kakao Maps SDK': MapPin, 'Gemini API': Sparkles, Riverpod: Code2, Dio: Cable, Zustand: Code2, 'Framer Motion': Sparkles, STOMP: Cable, SQLAlchemy: Code2 }
   const LibraryIcon = libraryIcons[name as keyof typeof libraryIcons]
   if (LibraryIcon) return <span className="skill-icon" aria-hidden="true"><LibraryIcon size={18} color="#625e68" /></span>

@@ -82,12 +82,10 @@ export const experience = [
 ]
 
 export const skills = [
-  { label: "Frontend", items: ["React.js", "JavaScript", "TypeScript", "HTML", "CSS", "React Router", "Axios", "Zustand", "Framer Motion", "Tailwind CSS", "STOMP", "Flutter", "Dart", "Dio"] },
-  { label: "Backend", items: ["Node.js", "Express", "FastAPI", "Prisma", "SQLAlchemy", "MySQL", "PostgreSQL", "Gemini API"] },
-  { label: "Data", items: ["Python", "Google Colab"] },
-  { label: "Design", items: ["Figma", "Adobe Photoshop", "Adobe Illustrator"] },
-  { label: "Marketing", items: ["네이버 검색광고"] },
-  { label: "Tools", items: ["Git · GitHub", "Vite", "Vercel", "Notion", "Slack"] },
+  { label: "Frontend", items: ["React", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS"] },
+  { label: "Backend", items: ["Node.js", "Express", "FastAPI", "MySQL", "PostgreSQL"] },
+  { label: "Design", items: ["Figma"] },
+  { label: "Tools", items: ["Git/GitHub", "Vite", "Vercel"] },
 ]
 
 export const projectDetails: Record<string, { period: string; stack: string[]; github?: string; live?: string }> = {
