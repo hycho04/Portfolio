@@ -35,6 +35,16 @@ export const projects: Project[] = [
     url: "https://app.notion.com/p/d67c9588d4bb8270ae4901e56b71935f",
   },
   {
+    name: "온도",
+    cover: "notion/ondo.webp",
+    coverPosition: "50% 0%",
+    discipline: "development",
+    summary: "주변 사람에게 도움을 요청하고 위치 기반으로 연결하는 서비스",
+    year: "2026",
+    roles: ["기획","프론트엔드"],
+    url: "https://app.notion.com/p/832c9588d4bb82ae885781ae02855b88",
+  },
+  {
     name: "쏠베이",
     cover: "notion/ssolbay.webp",
     discipline: "planning",
@@ -83,16 +93,6 @@ export const projects: Project[] = [
     year: "2026",
     roles: ["백엔드"],
     url: "https://app.notion.com/p/417c9588d4bb83248dad01f41502123e",
-  },
-  {
-    name: "온도",
-    cover: "notion/ondo.webp",
-    coverPosition: "50% 0%",
-    discipline: "development",
-    summary: "주변 사람에게 도움을 요청하고 위치 기반으로 연결하는 서비스",
-    year: "2026",
-    roles: ["기획","프론트엔드"],
-    url: "https://app.notion.com/p/832c9588d4bb82ae885781ae02855b88",
   },
   {
     name: "정관장 광고 캠페인 기획",
