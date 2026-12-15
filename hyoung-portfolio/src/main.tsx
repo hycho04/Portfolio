@@ -280,6 +280,7 @@ function App() {
               </div>
             </div>
             <div className="hero-overlay" inert={mapActive && !window.matchMedia('(prefers-reduced-motion: reduce)').matches}>
+            <div className="hero-atmosphere" aria-hidden="true"><i /><i /><i /></div>
             <div className="hero-overlay-content">
             <div className="hero-title-block">
               <p className="hero-name">Hyoun-Young Cho</p>
