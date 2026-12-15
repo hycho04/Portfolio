@@ -322,7 +322,7 @@ function App() {
               {disciplines.map(({ id, label }) => (
                 <a key={id} className={`capability-node capability-node--${id}`} href="#work" onClick={() => setFilter(id)}>
                   <strong>{label}</strong>
-                  <span>{{ planning: 'Strategy · User flows', design: 'UI/UX · Design systems', development: 'Frontend · Backend', marketing: 'Ads · Analytics' }[id]}</span>
+                  <span>{{ planning: 'Strategy · User flows', design: 'UI/UX · Design systems · PPT design', development: 'Frontend · Backend', marketing: 'Ads · Analytics' }[id]}</span>
                 </a>
               ))}
             </div>
