@@ -354,7 +354,7 @@ function App() {
         <div className="mobile-navigation-inner">
           {navigation.map(([href, label], index) => (
             <a key={href} href={href} style={{ '--item-index': index } as React.CSSProperties} onClick={() => setMenuOpen(false)}>
-              <span className="mobile-nav-index">0{index + 1}</span><span>{label}</span><ArrowUpRight aria-hidden="true" size={23} />
+              <span>{label}</span><ArrowUpRight aria-hidden="true" size={23} />
             </a>
           ))}
         </div>

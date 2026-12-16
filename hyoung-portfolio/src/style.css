@@ -800,7 +800,6 @@ section[id], footer[id] { scroll-margin-top: 86px; }
     transition: opacity .45s var(--ease-out), transform .5s var(--ease-out);
     transition-delay: calc(90ms + var(--item-index) * 45ms);
   }
-  .mobile-nav-index { color: #806c92; font-size: 11px; letter-spacing: .08em; font-weight: 600; }
   .mobile-navigation a svg { margin-left: auto; align-self: center; color: #806c92; width: 18px; height: 18px; }
   .mobile-navigation a:focus-visible { outline-offset: 2px; }
 }
