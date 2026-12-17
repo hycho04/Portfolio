@@ -134,9 +134,27 @@ function App() {
   const mobileNavRef = React.useRef<HTMLElement>(null)
   const [filter, setFilter] = React.useState<Filter>('all')
   const [mapActive, setMapActive] = React.useState(false)
+  const [showFloatingTop, setShowFloatingTop] = React.useState(false)
   const heroRef = React.useRef<HTMLElement>(null)
   const scrollFrameRef = React.useRef(0)
   const filtered = projects.filter(project => matchesFilter(project, filter))
+
+  React.useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      setShowFloatingTop(window.scrollY > window.innerHeight * .8)
+    }
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
 
   React.useEffect(() => {
     let frame = 0
@@ -206,7 +224,7 @@ function App() {
     window.cancelAnimationFrame(scrollFrameRef.current)
     scrollFrameRef.current = 0
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const isNavigation = !!link?.closest('nav') || !!link?.matches('.brand, .footer-top')
+    const isNavigation = !!link?.closest('nav') || !!link?.matches('.brand, .footer-top, .floating-top')
     if (reducedMotion || !isNavigation) {
       target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
       return
@@ -481,6 +499,13 @@ function App() {
           <a className="footer-top" href="#top">맨 위로 <ArrowUp size={16} /></a>
         </div>
       </footer>
+      <a
+        href="#top"
+        className={`floating-top${showFloatingTop && !menuOpen ? ' is-visible' : ''}`}
+        aria-label="맨 위로"
+        tabIndex={showFloatingTop && !menuOpen ? undefined : -1}
+        aria-hidden={!showFloatingTop || menuOpen}
+      ><ArrowUp size={21} aria-hidden="true" /></a>
     </div>
   )
 }
