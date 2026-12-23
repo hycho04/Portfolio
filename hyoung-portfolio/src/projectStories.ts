@@ -1,6 +1,15 @@
 export type ProjectStory = { description: string; contributions: string[] }
 
 export const projectStories: Record<string, ProjectStory> = {
+  '견수성찬 · 광고 운영 플랫폼 개발': {
+    description: '수업 이후에도 이어진 견수성찬 광고 운영에서 성과와 변경 이력이 여러 도구에 흩어지는 문제를 발견했습니다. 광고 분석과 팀의 승인, 보고를 한곳에서 연결하는 웹 플랫폼을 기획부터 배포까지 1인 개발했습니다.',
+    contributions: [
+      '네이버 검색광고 API 데이터를 상품 등록 기간과 연결해 회차별 성과와 구매완료·총 ROAS를 구분하는 대시보드 구현',
+      'React·TypeScript로 성과 분석, 변경 제안, 실험 관리 화면을 구현하고 Supabase Auth·RLS로 역할별 접근 제어',
+      '팀 동의와 서버 검증을 거친 입찰가 변경, 재조회 및 운영일지 기록으로 승인과 실제 반영 결과를 연결',
+      'Gemini 분석 의견과 Discord 일일·주간 보고, Google Sheets 동기화를 구현하고 팀 피드백에 맞춰 알림 개선',
+    ],
+  },
   Pozit: {
     description: '여행 코스를 만들고 친구를 초대해 함께 여행하며, 위치 기반 방문 인증과 사진 기록을 여행 로그로 남기는 앱입니다. PM과 서비스 기획, UI 디자인, Flutter 프론트엔드를 함께 맡았습니다.',
     contributions: ['PM으로 19개 마일스톤·14차례 회의를 운영하고 직군별 일정과 개발·연동 이슈 조율', '여행 생성·방문 인증·그룹 초대의 IA·User Flow·와이어프레임 설계 및 45개 기능 명세 작성', '로그인·바텀 내비게이션·여행 카드 UI 디자인과 Flutter 온보딩·홈 구현, 카카오·Apple 인증 및 자동 로그인 연동', '앱 심사를 직접 제출하고 출시까지 진행'],

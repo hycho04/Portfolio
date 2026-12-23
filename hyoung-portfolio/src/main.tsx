@@ -50,6 +50,7 @@ function matchesFilter(project: Project, filter: Filter) {
 
 // Notion 프로젝트 데이터베이스의 ‘요약’ 속성
 const projectSummaries: Record<string, string> = {
+  '견수성찬 · 광고 운영 플랫폼 개발': '광고 데이터 분석부터 변경 승인·보고까지 연결하는 풀스택 플랫폼',
   Pozit: '여행의 순간을 남기는 가장 쉬운 방법',
   '오작교': '65세 이상 시니어 데이팅 모바일 웹',
   Pauze: 'HSP를 위한 감각 안정 서비스',

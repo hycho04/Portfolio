@@ -15,6 +15,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "견수성찬 · 광고 운영 플랫폼 개발",
+    shortName: "견수성찬 Ads Ops",
+    cover: "gyeonsu-platform.jpg",
+    discipline: "development",
+    summary: "광고 성과 분석부터 변경 승인과 보고까지 연결하는 풀스택 워크스페이스",
+    year: "2026",
+    roles: ["기획","프론트엔드","백엔드"],
+    url: "https://app.notion.com/p/43ec9588d4bb8104b181d2581cf40380",
+  },
+  {
     name: "오작교",
     cover: "notion/ojakgyo.webp",
     discipline: "design",

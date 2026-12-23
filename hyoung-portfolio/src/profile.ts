@@ -91,6 +91,12 @@ export const skills = [
 ]
 
 export const projectDetails: Record<string, { period: string; stack: string[]; github?: string; live?: string }> = {
+  "견수성찬 · 광고 운영 플랫폼 개발": {
+    period: "2026.12 – 진행 중",
+    stack: ["React.js", "TypeScript", "Vite", "Supabase", "PostgreSQL", "Gemini API"],
+    github: "https://github.com/gyeonsuseongchan/ads-operations",
+    live: "https://gyeonsuseongchan-ads-operations.vercel.app/",
+  },
   "정관장 광고 캠페인 기획": {
     period: "2026.05 – 2026.06",
     stack: ["Figma", "React.js", "Vite"],
