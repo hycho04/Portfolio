@@ -104,7 +104,7 @@ export const projectDetails: Record<string, { period: string; stack: string[]; g
     live: "https://jungkwanjang-growing-pains-reliever.vercel.app",
   },
   "PinTrip": { period: "2026.05 – 2026.05", stack: ["React.js", "React Router", "Axios"], github: "https://github.com/Pintrip/Pintip_FE", live: "https://pintip-fe.vercel.app/" },
-  "Bitok": { period: "2026.07", stack: ["Figma", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy"], github: "https://github.com/TEAM-Bitokki" },
+  "Bitok": { period: "2026.07 – 2026.12", stack: ["Figma", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy"], github: "https://github.com/TEAM-Bitokki" },
   "Pauze": { period: "2026.03 – 2026.08", stack: ["Node.js", "TypeScript", "Express", "MySQL", "Prisma", "Gemini API"], github: "https://github.com/UMC-PAUZE/PAUZE-BE" },
   "NOL 통합 여가 플랫폼 이용 활성화 전략": { period: "2026.10 – 2026.12", stack: ["Figma"] },
   "견수성찬 검색광고 운영": { period: "2026.09 – 2026.12", stack: ["Figma", "네이버 검색광고"] },
