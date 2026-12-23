@@ -20,7 +20,7 @@ export const projects: Project[] = [
     cover: "gyeonsu-platform.jpg",
     coverPosition: "50% 0%",
     discipline: "development",
-    summary: "광고 분석·변경 승인·보고를 연결한 웹 플랫폼",
+    summary: "검색광고 운영을 위한 분석·승인·보고 플랫폼",
     year: "2026",
     roles: ["기획","프론트엔드","백엔드"],
     url: "https://app.notion.com/p/43ec9588d4bb8104b181d2581cf40380",
