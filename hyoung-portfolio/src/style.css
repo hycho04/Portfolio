@@ -398,9 +398,9 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   border-top: 0;
 }
 .project-card .project-copy { grid-column: 1; grid-row: 1; }
-.project-card .project-art { grid-column: 2; grid-row: 1; }
+.project-card .project-visual { grid-column: 2; grid-row: 1; min-width: 0; }
 .project-card:nth-child(even) .project-copy { grid-column: 2; }
-.project-card:nth-child(even) .project-art { grid-column: 1; }
+.project-card:nth-child(even) .project-visual { grid-column: 1; }
 .project-art {
   --art-tint: #e8ddf2;
   position: relative;
@@ -556,7 +556,7 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   .skill-groups { grid-template-columns: 1fr; gap: 18px; }
   .skill-tags { gap: 9px 16px; }
   .project-card { padding: 15px 0 22px; gap: 13px; }
-  .project-card .project-art, .project-card:nth-child(even) .project-art { grid-column: 1; grid-row: 1; }
+  .project-card .project-visual, .project-card:nth-child(even) .project-visual { grid-column: 1; grid-row: 1; }
   .project-card .project-copy, .project-card:nth-child(even) .project-copy { grid-column: 1; grid-row: 2; }
   .contact-main { grid-template-columns: minmax(0, 1fr); }
   .footer-bottom { font-size: 12px; }
@@ -711,7 +711,7 @@ section[id], footer[id] { scroll-margin-top: 86px; }
   }
   .project-list { width: 100%; }
   .project-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 0 30px; }
-  .project-card .project-art, .project-card:nth-child(even) .project-art { grid-column: 1; grid-row: 1; }
+  .project-card .project-visual, .project-card:nth-child(even) .project-visual { grid-column: 1; grid-row: 1; }
   .project-card .project-copy, .project-card:nth-child(even) .project-copy { grid-column: 1; grid-row: 2; }
   .project-art { aspect-ratio: auto; overflow: visible; background: transparent; border-radius: 0; }
   .project-art img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: var(--art-tint); }
@@ -863,6 +863,13 @@ section[id], footer[id] { scroll-margin-top: 86px; }
 }
 
 /* Keep project actions on the cover at every viewport width. */
+.project-test-account {
+  margin: 7px 0 0;
+  color: #68636c;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .project-card .project-art {
   aspect-ratio: 16 / 9;
   overflow: hidden;

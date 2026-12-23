@@ -74,6 +74,7 @@ function ProjectCard({ project }: { project: Project }) {
   const story = projectStories[project.name]
   return (
     <article className={`project-card project-card--${project.discipline}`}>
+      <div className="project-visual">
       <div className="project-art" onPointerMove={event => {
         if (event.pointerType !== 'mouse') return
         const bounds = event.currentTarget.getBoundingClientRect()
@@ -86,6 +87,10 @@ function ProjectCard({ project }: { project: Project }) {
           {detail?.live && <a href={detail.live} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} 서비스`} title="서비스"><ArrowUpRight size={19} /><span>서비스</span></a>}
           {detail?.github && <a href={detail.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} GitHub`} title="GitHub"><Github size={19} /><span>GitHub</span></a>}
         </div>
+      </div>
+      {project.name === '견수성찬 · 광고 운영 플랫폼 개발' && (
+        <p className="project-test-account">테스트 계정 · ID: test@test.com · PW: testuser1234</p>
+      )}
       </div>
       <div className="project-copy">
         <p className="project-meta">{detail?.period || project.year}{project.award && <span className={`award-badge ${awardTone(project.award)}`}>{project.award}</span>}</p>
