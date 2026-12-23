@@ -6,7 +6,7 @@ export const projectStories: Record<string, ProjectStory> = {
     contributions: [
       '네이버 검색광고 데이터를 자동 집계하고, 승인된 입찰가·운영 시간 변경을 API로 적용·검증',
       'React·TypeScript로 성과 분석과 운영 화면을 구현하고, Supabase Auth·RLS로 역할별 접근 권한 설계',
-      '제안 근거와 승인 결과, 실험 전후 성과를 운영일지에 자동 기록해 변경 이력을 한곳에서 확인하도록 구현',
+      '제안 근거·팀 승인·실험 전후 성과를 운영일지에 자동 축적해 의사결정과 실행 결과를 추적하는 운영 체계 구축',
       'Gemini 분석 의견과 Discord 정기 보고, Google Sheets 동기화를 구현하고 팀 피드백으로 알림을 간결하게 개선',
     ],
   },
