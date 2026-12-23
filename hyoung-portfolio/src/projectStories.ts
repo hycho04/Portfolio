@@ -1,13 +1,22 @@
 export type ProjectStory = { description: string; contributions: string[] }
 
 export const projectStories: Record<string, ProjectStory> = {
+  '견수성찬 · 브랜드 마케팅 운영': {
+    description: '수업 이후에도 사업주와 협업을 이어가며 쇼핑검색 광고를 운영하고 브랜드 마케팅 확장을 검토합니다.',
+    contributions: [
+      '상품별 광고비·구매·ROAS를 모니터링하고 입찰가와 운영 시간 조정 제안',
+      '1·2차 집행 성과를 바탕으로 3차 광고 예산과 쿠폰 활용 방안 협의',
+      '제조 과정 릴스와 명절 기획세트 등 브랜드 콘텐츠 아이디어 제안',
+      'GA로 측정 가능한 외부 유입 지표를 검토하고 운영 변경 이력 정리',
+    ],
+  },
   '견수성찬 · 광고 운영 플랫폼 개발': {
     description: '수업 이후에도 이어진 견수성찬 광고 운영에서 성과와 변경 이력이 여러 도구에 흩어지는 문제를 발견했습니다. 광고 분석과 팀의 승인, 보고를 한곳에서 연결하는 웹 플랫폼을 기획부터 배포까지 1인 개발했습니다.',
     contributions: [
-      '네이버 검색광고 API 데이터를 상품 등록 기간과 연결해 회차별 성과와 구매완료·총 ROAS를 구분하는 대시보드 구현',
-      'React·TypeScript로 성과 분석, 변경 제안, 실험 관리 화면을 구현하고 Supabase Auth·RLS로 역할별 접근 제어',
-      '팀 동의와 서버 검증을 거친 입찰가 변경, 재조회 및 운영일지 기록으로 승인과 실제 반영 결과를 연결',
-      'Gemini 분석 의견과 Discord 일일·주간 보고, Google Sheets 동기화를 구현하고 팀 피드백에 맞춰 알림 개선',
+      '네이버 검색광고 API 데이터를 상품·집행 회차별로 집계하고 ROAS 비교 대시보드 구현',
+      'React·TypeScript로 분석·제안·실험 화면 구현, Supabase Auth·RLS로 역할별 권한 설정',
+      '팀 동의와 서버 검증을 거친 입찰가 변경 및 재조회, 운영일지 기록 구현',
+      'Gemini 분석 의견, Discord 정기 보고, Google Sheets 동기화를 연결하고 피드백에 맞춰 알림 개선',
     ],
   },
   Pozit: {

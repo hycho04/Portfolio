@@ -91,6 +91,7 @@ export const skills = [
 ]
 
 export const projectDetails: Record<string, { period: string; stack: string[]; github?: string; live?: string }> = {
+  "견수성찬 · 브랜드 마케팅 운영": { period: "2026.12 – 진행 중", stack: ["네이버 검색광고"] },
   "견수성찬 · 광고 운영 플랫폼 개발": {
     period: "2026.12 – 진행 중",
     stack: ["React.js", "TypeScript", "Vite", "Supabase", "PostgreSQL", "Gemini API"],
