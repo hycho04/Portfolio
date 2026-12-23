@@ -50,7 +50,6 @@ function matchesFilter(project: Project, filter: Filter) {
 
 // Notion 프로젝트 데이터베이스의 ‘요약’ 속성
 const projectSummaries: Record<string, string> = {
-  '견수성찬 · 브랜드 마케팅 운영': '쇼핑검색 광고 운영과 브랜드 마케팅 확장',
   '견수성찬 · 광고 운영 플랫폼 개발': '검색광고 운영을 위한 분석·승인·보고 플랫폼',
   Pozit: '여행의 순간을 남기는 가장 쉬운 방법',
   '오작교': '65세 이상 시니어 데이팅 모바일 웹',
@@ -89,7 +88,10 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       {project.name === '견수성찬 · 광고 운영 플랫폼 개발' && (
-        <p className="project-test-account">테스트 계정 · ID: test@test.com · PW: testuser1234</p>
+        <dl className="project-test-account">
+          <div><dt>ID</dt><dd>test@test.com</dd></div>
+          <div><dt>PW</dt><dd>testuser1234</dd></div>
+        </dl>
       )}
       </div>
       <div className="project-copy">

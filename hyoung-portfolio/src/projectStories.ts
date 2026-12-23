@@ -1,15 +1,6 @@
 export type ProjectStory = { description: string; contributions: string[] }
 
 export const projectStories: Record<string, ProjectStory> = {
-  '견수성찬 · 브랜드 마케팅 운영': {
-    description: '수업 이후에도 사업주와 협업을 이어가며 쇼핑검색 광고를 운영하고 브랜드 마케팅 확장을 검토합니다.',
-    contributions: [
-      '상품별 광고비·구매·ROAS를 모니터링하고 입찰가와 운영 시간 조정 제안',
-      '1·2차 집행 성과를 바탕으로 3차 광고 예산과 쿠폰 활용 방안 협의',
-      '제조 과정 릴스와 명절 기획세트 등 브랜드 콘텐츠 아이디어 제안',
-      'GA로 측정 가능한 외부 유입 지표를 검토하고 운영 변경 이력 정리',
-    ],
-  },
   '견수성찬 · 광고 운영 플랫폼 개발': {
     description: '견수성찬 검색광고를 운영하며 성과 확인, 입찰가 변경, 보고가 여러 도구에 흩어지는 불편을 겪었습니다. 팀이 같은 지표를 보고 변경 근거와 결과를 추적할 수 있도록 광고 운영 플랫폼을 기획하고 프론트엔드·백엔드 구현과 배포를 맡았습니다.',
     contributions: [

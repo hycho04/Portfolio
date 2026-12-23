@@ -76,15 +76,6 @@ export const projects: Project[] = [
     url: "https://app.notion.com/p/434c9588d4bb808197bdd02180133c99",
   },
   {
-    name: "견수성찬 · 브랜드 마케팅 운영",
-    cover: "notion/gyeonsu.webp",
-    discipline: "marketing",
-    summary: "쇼핑검색 광고 운영과 브랜드 마케팅 확장",
-    year: "2026",
-    roles: ["마케팅","기획","데이터 분석"],
-    url: "https://app.notion.com/p/43fc9588d4bb8162a907d1197896a0a1",
-  },
-  {
     name: "Bitok",
     cover: "notion/bitok.webp",
     coverPosition: "50% 0%",
