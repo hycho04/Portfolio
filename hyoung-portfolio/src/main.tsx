@@ -18,8 +18,11 @@ const navigation = [
 
 const awards = [
   { year: '2026', name: '39기 SOPT 솝커톤', project: '오작교', result: '대상' },
+  { year: '2026', name: 'Solux 프로젝트', project: 'Deartime', result: '우수상' },
   { year: '2025', name: '헤이영 캠퍼스 Hey-Future 서비스 기획', project: '쏠베이', result: '대상' },
   { year: '2025', name: '빅데이터 캠퍼스 활용 아이디어 공모전', project: '혼유!', result: '우수상' },
+  { year: '2025', name: 'Solux 프로젝트', project: 'Clong', result: '우수상' },
+  { year: '2025', name: '학생참여 교양교과목 신규 개발 공모전', project: 'AI로 하는 노코딩 데이터 분석', result: '장려상' },
 ]
 
 const disciplines: { id: Discipline; label: string }[] = [
