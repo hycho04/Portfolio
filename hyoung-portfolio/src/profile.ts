@@ -1,5 +1,13 @@
 export const experience = [
   {
+    name: "잇타 플러스 (ITTA +) - 1기",
+    url: "https://app.notion.com/p/433c9588d4bb803e97dcce9aebec9ac2",
+    description: "대학생 연합 IT 동아리의 공식 프로덕트 팀",
+    group: "활동",
+    period: "현재",
+    roles: ["회장"],
+  },
+  {
     name: "39기 SOPT",
     url: "https://app.notion.com/p/433c9588d4bb80019f1adccb2f4f72b8",
     description: "대학생연합 IT벤처창업 동아리",
@@ -70,14 +78,6 @@ export const experience = [
     group: "활동",
     period: "2024.04 – 2024.09",
     roles: [],
-  },
-  {
-    name: "잇타 플러스 (ITTA +) - 1기",
-    url: "https://app.notion.com/p/433c9588d4bb803e97dcce9aebec9ac2",
-    description: "대학생 연합 IT 동아리의 공식 프로덕트 팀",
-    group: "활동",
-    period: "현재",
-    roles: ["회장"],
   },
 ]
 
